@@ -7,13 +7,16 @@ from langchain_core.outputs import ChatGeneration, ChatResult
 
 class OpenCodeChatModel(BaseChatModel):
 
+    # Info de donde corre "opencode serve"
     base_url: str = "http://127.0.0.1:4096"
     model: str = "big-pickle"
 
+    # Inicializamos el LLM para q LangChain sepa como identificarlo
     @property
     def _llm_type(self) -> str:
         return "opencode"
 
+    # Método que recibe mensajes y se los manda al LLM
     def _generate(
         self,
         messages: list[BaseMessage],
